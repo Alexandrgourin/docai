@@ -1,0 +1,46 @@
+import type { TipDefinition } from "./types";
+
+export const workflowTips: TipDefinition[] = [
+  {
+    id: "wf-statuses",
+    text: "Этапы документа: черновик \u2192 на согласовании \u2192 согласован \u2192 подписан \u2192 архив",
+    category: "workflows",
+    roles: [],
+    contexts: ["discussing_documents"],
+    priority: 45,
+    maxShows: 3,
+    icon: "ArrowRightLeft",
+  },
+  {
+    id: "wf-delete",
+    text: 'Для удаления скажите "Удали документ [название]" — я попрошу подтверждение',
+    category: "workflows",
+    roles: ["admin"],
+    contexts: ["has_messages"],
+    priority: 40,
+    maxShows: 3,
+    icon: "Info",
+  },
+  {
+    id: "wf-approve",
+    text: 'Согласование: "Отправь договор на согласование" — я обновлю статус',
+    suggestedPrompt: "Отправь последний договор на согласование",
+    category: "workflows",
+    roles: ["admin", "manager"],
+    contexts: ["discussing_documents", "discussing_contracts"],
+    priority: 55,
+    maxShows: 3,
+    icon: "ArrowRightLeft",
+  },
+  {
+    id: "wf-archive",
+    text: 'Перенос в архив: "Архивируй подписанные договоры за прошлый год"',
+    suggestedPrompt: "Покажи подписанные документы",
+    category: "workflows",
+    roles: ["admin"],
+    contexts: ["has_messages", "discussing_documents"],
+    priority: 35,
+    maxShows: 3,
+    icon: "ArrowRightLeft",
+  },
+];
